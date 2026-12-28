@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <title>AEGIS | Security Operations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="AEGIS home">
+        <span class="brand-mark">A</span><span>AEGIS</span>
+      </a>
+      <p class="workspace-label">SECURITY OPERATIONS</p>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview">Overview</a>
+        <a class="nav-link" href="#analysis">Video analysis</a>
+        <a class="nav-link" href="#incidents">Incident log</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-indicator" id="status-dot"></span>
+        <span id="system-status">Connecting…</span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">OPERATIONS CENTER</p>
+          <h1>Security overview</h1>
+          <p class="muted">Monitor incidents and analyse recorded footage.</p>
+        </div>
+        <button class="button secondary" id="refresh-button" type="button">Refresh data</button>
+      </header>
+
+      <section class="metrics" id="overview" aria-label="Incident statistics">
+        <article class="metric-card"><span>Total incidents</span><strong id="total-incidents">—</strong><small>All recorded activity</small></article>
+        <article class="metric-card danger"><span>High risk</span><strong id="high-risk">—</strong><small>Requires review</small></article>
+        <article class="metric-card warning"><span>Suspicious</span><strong id="suspicious">—</strong><small>Needs attention</small></article>
+        <article class="metric-card"><span>Pending</span><strong id="pending">—</strong><small>Awaiting action</small></article>
+      </section>
+
+      <section class="workspace" id="analysis" aria-labelledby="analysis-title">
+        <div class="section-heading"><div><p class="eyebrow">RECORDED FOOTAGE</p><h2 id="analysis-title">Video analysis</h2></div><span class="api-status" id="api-status">Checking API</span></div>
+        <div class="analysis-grid">
+          <article class="upload-card">
+            <h3>Analyse a recording</h3>
+            <p class="muted">Upload MP4, MOV, or AVI footage up to 500 MB.</p>
+            <label class="dropzone" id="dropzone" for="video-file">
+              <input id="video-file" type="file" accept="video/mp4,video/quicktime,video/x-msvideo,.mp4,.mov,.avi">
+              <span class="upload-icon">↑</span>
+              <strong id="file-label">Choose a video file</strong>
+              <small>or drag and drop it here</small>
+            </label>
+            <div class="file-details" id="file-details" hidden></div>
+            <button class="button primary full" id="analyse-button" type="button" disabled>Start analysis</button>
+            <p class="form-message" id="upload-message" role="status"></p>
+          </article>
+          <article class="job-card" aria-live="polite">
+            <div class="job-header"><div><p class="eyebrow">ANALYSIS JOB</p><h3 id="job-title">No active analysis</h3></div><span class="badge neutral" id="job-status">IDLE</span></div>
+            <p class="muted" id="job-description">Select a video to begin a new analysis.</p>
+            <div class="progress-wrap" id="progress-wrap" hidden><div class="progress-label"><span>Processing frames</span><strong id="progress-value">0%</strong></div><div class="progress-track"><span id="progress-bar"></span></div></div>
+            <dl class="job-meta" id="job-meta" hidden></dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="results-panel" id="analysis-results" hidden aria-labelledby="results-title">
+        <div class="section-heading"><div><p class="eyebrow">COMPLETED JOB</p><h2 id="results-title">Analysis results</h2></div><span class="muted" id="video-duration"></span></div>
+        <div class="result-metrics">
+          <div><span>People tracked</span><strong id="people-tracked">0</strong></div><div><span>Walking events</span><strong id="walking-events">0</strong></div><div><span>Running events</span><strong id="running-events">0</strong></div><div><span>Crowd events</span><strong id="crowd-events">0</strong></div><div class="risk-result"><span>High-risk events</span><strong id="analysis-high-risk">0</strong></div>
+        </div>
+        <div class="timeline-header"><h3>Event timeline</h3><span class="muted">Video timestamps</span></div>
+        <div class="timeline" id="event-timeline"></div>
+      </section>
+
+      <section class="incidents-panel" id="incidents" aria-labelledby="incidents-title">
+        <div class="section-heading"><div><p class="eyebrow">LIVE MONITORING</p><h2 id="incidents-title">Incident log</h2></div><span class="muted" id="incident-count"></span></div>
+        <div class="table-wrap"><table><thead><tr><th>Incident</th><th>Activity</th><th>Risk</th><th>Camera</th><th>Status</th></tr></thead><tbody id="incident-list"><tr><td colspan="5" class="empty-state">Loading incidents…</td></tr></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
