@@ -5,7 +5,7 @@
 AEGIS moves beyond raw object bounding boxes by fusing **YOLOv8 Pose estimation (17 keypoints)**, **ByteTrack multi-object tracking**, **secondary object/weapon/vehicle perception**, **environmental hazard detection (fire/smoke/accidents)**, and **interactive spatial polygon zones & virtual tripwires** into a unified real-time surveillance and forensic dashboard.
 
 > 🎬 **Demo Video:** _Drag and drop [`annotated/sample_test_video_annotated.mp4`](annotated/sample_test_video_annotated.mp4) (or your screen recording) here in GitHub's web editor to embed an inline playable demo._
-
+P:\@Python Oriented\AEGISv1\annotated\sample_test_video_annotated.mp4
 ---
 
 ## ✨ Key Capabilities
